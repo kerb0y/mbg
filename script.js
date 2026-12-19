@@ -75,7 +75,6 @@ function renderProducts() {
   );
   listEl.innerHTML = visible.map((p) => `
     <article class="product">
-      ${p.image ? `<img class="product-photo" src="${(typeof PRODUCT_IMAGES !== "undefined" && PRODUCT_IMAGES[p.image]) || p.image}" alt="Foto produk ${p.name}" width="160" height="160" loading="lazy">` : ""}
       <div>
         <h3>${p.name}</h3>
         <p class="meta">${p.tag}</p>
