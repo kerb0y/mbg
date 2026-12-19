@@ -7,15 +7,17 @@ const CONFIG = {
   tiktok: ""
 };
 
-/* Placeholder katalog. Harga, stok, dan garansi sengaja tidak dikarang:
-   status selalu "konfirmasi saat tanya" sampai data asli dimasukkan. */
+/* Katalog sementara dari daftar produk toko (20 Des 2026).
+   Harga dan stok sengaja tidak ditampilkan di web: semua diarahkan ke WhatsApp. */
 const PRODUCTS = [
-  { name: "iPhone 16 Pro", condition: "baru", tag: "Baru · Segel", desc: "Untuk yang mau kamera dan performa kelas atas, dan berencana pakai lama.", note: "Storage dan warna: konfirmasi stok" },
-  { name: "iPhone 16", condition: "baru", tag: "Baru · Segel", desc: "Pilihan aman untuk pemakaian harian bertahun-tahun tanpa fitur yang mubazir.", note: "Storage dan warna: konfirmasi stok" },
-  { name: "iPhone 15", condition: "baru", tag: "Baru · Segel", desc: "Seri yang masih sangat layak, biasanya lebih bersahabat di budget.", note: "Storage dan warna: konfirmasi stok" },
-  { name: "iPhone 15 Pro", condition: "second", tag: "Second · Dicek per unit", desc: "Bodi titanium dan kamera pro dengan harga second. Kondisi tiap unit dicatat.", note: "Battery health dan minus: lihat catatan unit" },
-  { name: "iPhone 14", condition: "second", tag: "Second · Dicek per unit", desc: "Value bagus untuk harian, foto, dan media sosial. Kelengkapan disebutkan apa adanya.", note: "Battery health dan minus: lihat catatan unit" },
-  { name: "iPhone 13", condition: "second", tag: "Second · Dicek per unit", desc: "Pintu masuk ke iPhone yang masih kencang, asal kondisinya jelas sejak awal.", note: "Battery health dan minus: lihat catatan unit" }
+  { name: "iPhone 17 Pro Silver 256GB Garansi On", condition: "second", tag: "Second · Garansi masih jalan", desc: "Unit silver 256GB dengan garansi yang masih aktif. Detail kondisi, battery health, dan kelengkapan kami kirim saat kamu tanya.", note: "Detail unit via WhatsApp", image: "assets/produk/iphone-17-pro-silver-256-garansi.jpg" },
+  { name: "iPhone 17 Pro Silver Baru", condition: "baru", tag: "Baru", desc: "iPhone 17 Pro warna silver kondisi baru. Storage dan kelengkapan dikonfirmasi saat kamu tanya.", note: "Detail unit via WhatsApp", image: "assets/produk/iphone-17-pro-silver-new.jpg" },
+  { name: "iPhone 17 Pro Silver Baru Segel", condition: "baru", tag: "Baru · Segel", desc: "Unit segel warna silver. Garansi mengikuti ketentuan unit dan distributornya, dijelaskan sebelum transaksi.", note: "Detail unit via WhatsApp", image: "assets/produk/iphone-17-pro-silver-segel.jpg" },
+  { name: "iPhone 17 Sage 256GB Baru", condition: "baru", tag: "Baru · 256GB", desc: "Warna sage yang tidak pasaran, storage 256GB. Cocok untuk yang mau seri terbaru tanpa warna yang itu-itu saja.", note: "Detail unit via WhatsApp", image: "assets/produk/iphone-17-sage-256.jpg" },
+  { name: "Samsung Galaxy S26 Ultra 256GB Silver Shadow", condition: "baru", tag: "Baru · 256GB", desc: "Flagship Samsung warna Silver Shadow untuk yang butuh kamera dan layar kelas atas di ekosistem Android.", note: "Detail unit via WhatsApp", image: "assets/produk/samsung-s26-ultra-256.jpg" },
+  { name: "iPhone 17 Pro Max 256GB Baru Segel Cosmic Orange", condition: "baru", tag: "Baru · Segel · 256GB", desc: "Varian Pro Max warna Cosmic Orange, segel. Warna paling mencolok di seri 17, untuk yang memang mau tampil beda.", note: "Detail unit via WhatsApp", image: "assets/produk/iphone-17-pro-max-256-cosmic.jpg" },
+  { name: "Huawei Pura 90s Pro Max 512GB Orange Ocean Segel", condition: "baru", tag: "Baru · Segel · 512GB", desc: "Storage lega 512GB warna Orange Ocean, kondisi segel. Tanya detail garansi dan kelengkapannya via WhatsApp.", note: "Detail unit via WhatsApp", image: "assets/produk/huawei-pura-90s-pro-max-512.jpg" },
+  { name: "iPhone 16 128GB", condition: "second", tag: "Second · 128GB", desc: "iPhone 16 storage 128GB. Kondisi fisik, battery health, dan kelengkapan dicatat dan dikirim sebelum kamu memutuskan.", note: "Detail unit via WhatsApp", image: "assets/produk/iphone-16-128.jpg" }
 ];
 
 const toast = document.getElementById("toast");
@@ -73,14 +75,14 @@ function renderProducts() {
   );
   listEl.innerHTML = visible.map((p) => `
     <article class="product">
-      ${p.image ? `<img class="product-photo" src="${p.image}" alt="Foto produk ${p.name}" width="160" height="160" loading="lazy">` : ""}
+      ${p.image ? `<img class="product-photo" src="${(typeof PRODUCT_IMAGES !== "undefined" && PRODUCT_IMAGES[p.image]) || p.image}" alt="Foto produk ${p.name}" width="160" height="160" loading="lazy">` : ""}
       <div>
         <h3>${p.name}</h3>
         <p class="meta">${p.tag}</p>
       </div>
       <div class="desc-wrap">
         <p class="desc">${p.desc}</p>
-        <p class="price">${p.price ? p.price : "Harga: <span>tanya stok hari ini</span>"}</p>
+        <p class="price">Harga dan ketersediaan: <span>tanya via WhatsApp</span></p>
         <p class="meta">${p.note}</p>
       </div>
       <button type="button" class="button button-dark"
